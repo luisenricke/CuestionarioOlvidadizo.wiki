@@ -112,9 +112,9 @@ Se investigará como verificar la autentificación a través de Spring y como ha
 
 ### Fase 3: Programación mobile
 
-## Registro de cambios (0.1[]())
+## Registro de cambios (0.1)
 
-- 0.1:
+- [0.1](https://github.com/luisenricke/CuestionarioOlvidadizo/wiki/High-Level-System-Design/ee4cb8c83df052e2ee9d5f82494e35201ceaf87c):
 	- Generar documento del proyecto
 	- Limitaciones del serivcio de Heroku
 	- Descripción del proyecto
