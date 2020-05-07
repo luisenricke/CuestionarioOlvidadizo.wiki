@@ -85,16 +85,72 @@ Porque la aplicación por el momento es autogestionada se utilizará herramienta
 
 - Busquedas de cuestionarios.
 
-## Requerimientos
+## Casos de uso
 
-### Funcionales
+- Creación de cuestionario, se necesita un chequeo si tendrá la capacidad de soportar un número minimo de respuestas respecto a los registros hechos.
 
-### No funcionales
+- El dueño del cuestionario tendrá unicamente acceso a las estadísticas de las respuestas.
+
+- Habilitar el registro registrido. Se tendrá que tener una validdación especial para usuarios externos.
+
+- El usuario una vez teniendo una cuenta podra entrar a su cuenta.
+
+- El cuestionario podrá tener diferentes tipos de pregunta, como por ejemplo, opción abierta, multiple, binaria.
+
+- El cuestionario será capaz de ser registrada a través de una peticion POST.
+
+- Al enviar el cuestionario debe de tener un método de autentificacion/validación.
+
 
 ## Diseño
 
 ### Base de datos
+
+El modelado de la base de datos esta a sujeta a cambios.
+
+![Base de datos][database]
+
 ### APIs
+
+GET 	/api/encuestas 		-> Encuestas disponibles
+
+```Headers
+Authentification: "MasterKey"
+```
+
+GET		/api/encuesta/{id} 	-> Mostrar las preguntas del cuestionario {id}
+
+```Headers
+Authentification: "MasterKey"
+```
+
+POST	/api/encuesta/{id}	-> Contestar las preguntas del cuestionario {id}
+
+```Headers
+Authentification: "GeneretedHashKey"
+```
+
+```JSON
+/* --- Body --- */
+{
+	"quiz_id": 1,
+	"key": "GeneretedHashKey",
+	"questions":[
+		{
+			"question_id": 1,
+			"option_id": null,
+			"answer": "Test"
+		},
+		{
+			"question_id": 2,
+			"option_id": 100,
+			"answer": null
+		},
+	]
+}
+```
+
+
 ### Arquitectura
 
 
@@ -112,15 +168,18 @@ Se investigará como verificar la autentificación a través de Spring y como ha
 
 ### Fase 3: Programación mobile
 
-## Registro de cambios (0.1)
+## Registro de cambios (0.2)
 
 - [0.1](https://github.com/luisenricke/CuestionarioOlvidadizo/wiki/High-Level-System-Design/ee4cb8c83df052e2ee9d5f82494e35201ceaf87c):
 	- Generar documento del proyecto
 	- Limitaciones del serivcio de Heroku
 	- Descripción del proyecto
 - 0.2:
-	- Requerimientos funcionales y no funcionales
-	- Investigación de librerias de Spring posibles a ocupar
-- 0.3:
+	- Casos de uso
 	- Diseño de la base de datos
 	- Diseño y respuestas de las APIs
+- 0.3:
+	- Investigación de librerias de Spring posibles a ocupar
+
+<!-- Recursos -->
+[database]: https://raw.githubusercontent.com/luisenricke/CuestionarioOlvidadizo/master/assets/Database.png "Base de datos"
