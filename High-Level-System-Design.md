@@ -158,28 +158,33 @@ Authentification: "GeneretedHashKey"
 
 ## Propuesta
 
-### Fase 1: Documentación
+### Documentación
 
 Hay varias limitantes y riesgos que se deben de considerar al usar un servicio como lo es Heroku en su version gratuita. Posiblemente si se convierte en un proyecto escalable se valorará la opción de adquirir la versión pagada o cambiar de servicio.
 
 Se investigará como verificar la autentificación a través de Spring y como hacer recibir unicamente peticiones autorizadas.
 
-### Fase 2: Programación web
+### Programación web
 
-### Fase 3: Programación mobile
+### Programación mobile
 
-## Registro de cambios (0.2)
+## Registro de cambios (0.3)
 
 - [0.1](https://github.com/luisenricke/CuestionarioOlvidadizo/wiki/High-Level-System-Design/ee4cb8c83df052e2ee9d5f82494e35201ceaf87c):
 	- Generar documento del proyecto
 	- Limitaciones del serivcio de Heroku
 	- Descripción del proyecto
-- 0.2:
+- [0.2](https://github.com/luisenricke/CuestionarioOlvidadizo/wiki/High-Level-System-Design/5e4f296a20b86ae0a0ab83159c22edf0961d6647):
 	- Casos de uso
 	- Diseño de la base de datos
 	- Diseño y respuestas de las APIs
 - 0.3:
-	- Investigación de librerias de Spring posibles a ocupar
+	- Crear limitantes para los cuestionarios, preguntas y opciones a generar
+	- Identificar cuantos cuestionarios pueden existir sin agotar los registros
+	- Mejorar las APIs
+	- Agregar los diagramas de arquitectura
+	- Agregar los diagramas de secuencia
+
 
 <!-- Recursos -->
 [database]: https://raw.githubusercontent.com/luisenricke/CuestionarioOlvidadizo/master/assets/Database.png "Base de datos"
